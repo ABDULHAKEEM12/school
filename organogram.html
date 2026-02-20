@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Organizational Structure - Pinnacle Academy</title>
+    <link rel="stylesheet" href="school.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Organogram Specific Styling */
+      .organogram-container {
+        background: linear-gradient(135deg, #f8f9fb 0%, #f0f2f7 100%);
+        padding: 3rem 20px;
+      }
+
+      .org-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+
+      .org-title h1 {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        color: var(--primary-navy);
+        margin-bottom: 0.5rem;
+      }
+
+      .org-title p {
+        font-size: 1.1rem;
+        color: var(--text-gray);
+      }
+
+      /* Main Organogram Structure */
+      .org-chart {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3rem;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      /* Level 1 - Principal */
+      .org-level-1 {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .org-position {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        min-width: 220px;
+        border-top: 4px solid var(--primary-accent);
+        transition: all 0.3s ease;
+        cursor: pointer;
+      }
+
+      .org-position:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+      }
+
+      .org-position img {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-bottom: 1rem;
+        border: 3px solid var(--primary-accent);
+      }
+
+      .org-position h3 {
+        font-family: var(--font-display);
+        font-size: 1.3rem;
+        color: var(--primary-navy);
+        margin-bottom: 0.3rem;
+      }
+
+      .org-position .role {
+        font-size: 0.95rem;
+        color: var(--primary-accent);
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+
+      .org-position .qualification {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        line-height: 1.4;
+      }
+
+      /* Connecting Lines */
+      .org-line {
+        position: relative;
+        width: 2px;
+        height: 40px;
+        background: var(--primary-accent);
+        margin: 0 auto;
+      }
+
+      .org-line-horizontal {
+        position: relative;
+        width: 100%;
+        height: 2px;
+        background: var(--primary-accent);
+        top: -20px;
+      }
+
+      /* Level 2 - Department Heads */
+      .org-level-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        width: 100%;
+        position: relative;
+        padding-top: 2rem;
+      }
+
+      .org-level-2::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 10%;
+        right: 10%;
+        height: 2px;
+        background: var(--primary-accent);
+      }
+
+      .org-level-2 .org-position::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 20px;
+        background: var(--primary-accent);
+      }
+
+      /* Level 3 - Staff */
+      .org-level-3 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 1.5rem;
+        width: 100%;
+        margin-top: 2rem;
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+
+      .org-staff-group {
+        background: linear-gradient(135deg, #f8f9fb 0%, #ffffff 100%);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary-accent);
+      }
+
+      .org-staff-group h4 {
+        font-family: var(--font-display);
+        color: var(--primary-navy);
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+
+      .staff-member {
+        background: white;
+        padding: 0.8rem;
+        margin-bottom: 0.8rem;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        border-left: 3px solid var(--primary-accent);
+        transition: all 0.2s ease;
+      }
+
+      .staff-member:hover {
+        background: var(--light-bg);
+        transform: translateX(4px);
+      }
+
+      .staff-member .name {
+        font-weight: 600;
+        color: var(--primary-navy);
+      }
+
+      .staff-member .title {
+        font-size: 0.8rem;
+        color: var(--text-gray);
+        margin-top: 0.3rem;
+      }
+
+      /* Statistics Box */
+      .org-stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin-top: 3rem;
+        padding-top: 3rem;
+        border-top: 2px solid var(--border-color);
+      }
+
+      .stat-box {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 10px;
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+      }
+
+      .stat-number {
+        font-family: var(--font-display);
+        font-size: 2.5rem;
+        color: var(--primary-accent);
+        margin-bottom: 0.5rem;
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: var(--text-gray);
+      }
+
+      /* Legend */
+      .org-legend {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        margin-top: 3rem;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .org-legend h3 {
+        font-family: var(--font-display);
+        color: var(--primary-navy);
+        margin-bottom: 1.5rem;
+        font-size: 1.3rem;
+      }
+
+      .legend-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .legend-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 1rem;
+      }
+
+      .legend-color {
+        width: 30px;
+        height: 30px;
+        border-radius: 6px;
+        flex-shrink: 0;
+        margin-top: 0.3rem;
+      }
+
+      .legend-color.executive {
+        background: linear-gradient(
+          135deg,
+          var(--primary-accent) 0%,
+          #e8b923 100%
+        );
+        border: 2px solid var(--primary-navy);
+      }
+
+      .legend-color.management {
+        background: linear-gradient(
+          135deg,
+          var(--primary-navy) 0%,
+          #1a4d7f 100%
+        );
+      }
+
+      .legend-color.staff {
+        background: linear-gradient(135deg, var(--light-bg) 0%, #e0e0e0 100%);
+        border: 2px solid var(--primary-navy);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .org-title h1 {
+          font-size: 1.8rem;
+        }
+
+        .org-position {
+          min-width: 160px;
+          padding: 1rem;
+        }
+
+        .org-position img {
+          width: 70px;
+          height: 70px;
+        }
+
+        .org-level-2 {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          gap: 1.5rem;
+        }
+
+        .org-chart {
+          gap: 2rem;
+        }
+
+        .org-level-3 {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation Header -->
+    <header class="header">
+      <div class="header-container">
+        <div class="logo">
+          <span class="logo-text">Pinnacle</span>
+          <span class="logo-sub">Academy</span>
+        </div>
+        <nav class="nav-menu">
+          <ul class="nav-list">
+            <li><a href="school.html#home" class="nav-link">Home</a></li>
+            <li><a href="school.html#about" class="nav-link">About</a></li>
+            <li>
+              <a href="school.html#academics" class="nav-link">Academics</a>
+            </li>
+            <li><a href="faculty.html" class="nav-link">Faculty</a></li>
+            <li>
+              <a href="organogram.html" class="nav-link active-page"
+                >Organization</a
+              >
+            </li>
+            <li><a href="school.html#contact" class="nav-link">Contact</a></li>
+          </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Menu -->
+    <nav class="mobile-menu" id="mobileMenu">
+      <ul class="mobile-nav-list">
+        <li><a href="school.html#home" class="mobile-nav-link">Home</a></li>
+        <li><a href="school.html#about" class="mobile-nav-link">About</a></li>
+        <li>
+          <a href="school.html#academics" class="mobile-nav-link">Academics</a>
+        </li>
+        <li><a href="faculty.html" class="mobile-nav-link">Faculty</a></li>
+        <li>
+          <a href="organogram.html" class="mobile-nav-link">Organization</a>
+        </li>
+        <li>
+          <a href="school.html#contact" class="mobile-nav-link">Contact</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="page-hero organogram-hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title">Organizational Structure</h1>
+        <p class="hero-subtitle">Leadership & Team Hierarchy</p>
+      </div>
+    </section>
+
+    <!-- Organogram Section -->
+    <section class="organogram-container">
+      <div class="container">
+        <div class="org-title">
+          <h1>Pinnacle Academy Leadership</h1>
+          <p>
+            Meet the dedicated team leading our institution towards excellence
+          </p>
+        </div>
+
+        <!-- Organogram Chart -->
+        <div class="org-chart">
+          <!-- Level 1: Principal -->
+          <div class="org-level-1">
+            <div class="org-position">
+              <img src="principal.jpg" alt="Dr. Margaret Chen" />
+              <h3>Dr. Margaret Chen</h3>
+              <p class="role">Principal & Educational Director</p>
+              <p class="qualification">
+                Ph.D. Education Policy | 30+ Years Experience
+              </p>
+            </div>
+          </div>
+
+          <div class="org-line"></div>
+
+          <!-- Level 2: Department Heads -->
+          <div class="org-level-2">
+            <div class="org-position">
+              <img src="principal.jpg" alt="James Williams" />
+              <h3>James Williams</h3>
+              <p class="role">Vice Principal</p>
+              <p class="qualification">M.Sc. Education | 18 Years Experience</p>
+            </div>
+
+            <div class="org-position">
+              <img src="fcoach.jpg" alt="Dr. Sarah Johnson" />
+              <h3>Dr. Sarah Johnson</h3>
+              <p class="role">Head of Academics</p>
+              <p class="qualification">
+                Ph.D. Curriculum Development | 22 Years
+              </p>
+            </div>
+
+            <div class="org-position">
+              <img src="bcoach.jpg" alt="Michael Rodriguez" />
+              <h3>Michael Rodriguez</h3>
+              <p class="role">Director of Athletics</p>
+              <p class="qualification">M.A. Sports Management | 15 Years</p>
+            </div>
+
+            <div class="org-position">
+              <img src="vcoach.jpg" alt="Emily Chen" />
+              <h3>Emily Chen</h3>
+              <p class="role">Head of Student Affairs</p>
+              <p class="qualification">M.Ed. Student Development | 12 Years</p>
+            </div>
+          </div>
+
+          <!-- Level 3: Staff Departments -->
+          <div class="org-level-3">
+            <!-- Academic Department -->
+            <div class="org-staff-group">
+              <h4>🎓 Academic Team</h4>
+              <div class="staff-member">
+                <div class="name">Dr. Robert Smith</div>
+                <div class="title">Head of Mathematics</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Prof. Lisa Anderson</div>
+                <div class="title">Head of Sciences</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">David Kumar</div>
+                <div class="title">Head of Languages</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Jennifer Lee</div>
+                <div class="title">Head of Humanities</div>
+              </div>
+            </div>
+
+            <!-- Athletics Department -->
+            <div class="org-staff-group">
+              <h4>⚽ Athletics Team</h4>
+              <div class="staff-member">
+                <div class="name">Coach Marcus Johnson</div>
+                <div class="title">Soccer Head Coach</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Coach Amanda Davis</div>
+                <div class="title">Basketball Coach</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Coach Thomas Wilson</div>
+                <div class="title">Track & Field Coach</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Coach Sophia Martinez</div>
+                <div class="title">Volleyball Coach</div>
+              </div>
+            </div>
+
+            <!-- Student Services Department -->
+            <div class="org-staff-group">
+              <h4>👥 Student Services</h4>
+              <div class="staff-member">
+                <div class="name">Dr. Angela Brown</div>
+                <div class="title">School Counselor</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Patricia Moore</div>
+                <div class="title">Career Counselor</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Richard Thompson</div>
+                <div class="title">Student Dean</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Michelle Garcia</div>
+                <div class="title">Discipline Coordinator</div>
+              </div>
+            </div>
+
+            <!-- Support Services Department -->
+            <div class="org-staff-group">
+              <h4>🛠️ Support Services</h4>
+              <div class="staff-member">
+                <div class="name">James Peterson</div>
+                <div class="title">Facilities Manager</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Susan White</div>
+                <div class="title">IT Manager</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">George Harris</div>
+                <div class="title">Operations Manager</div>
+              </div>
+              <div class="staff-member">
+                <div class="name">Lisa Taylor</div>
+                <div class="title">Finance Officer</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="org-stats">
+          <div class="stat-box">
+            <div class="stat-number">1</div>
+            <div class="stat-label">Principal</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Department Heads</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">16</div>
+            <div class="stat-label">Senior Staff Members</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number">150+</div>
+            <div class="stat-label">Total Faculty Members</div>
+          </div>
+        </div>
+
+        <!-- Legend -->
+        <div class="org-legend">
+          <h3>Organization Levels</h3>
+          <div class="legend-items">
+            <div class="legend-item">
+              <div class="legend-color executive"></div>
+              <div>
+                <strong>Executive Leadership</strong>
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-gray);
+                    margin-top: 0.3rem;
+                  "
+                >
+                  Principal and strategic decision makers
+                </p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color management"></div>
+              <div>
+                <strong>Department Management</strong>
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-gray);
+                    margin-top: 0.3rem;
+                  "
+                >
+                  Heads of departments and divisions
+                </p>
+              </div>
+            </div>
+            <div class="legend-item">
+              <div class="legend-color staff"></div>
+              <div>
+                <strong>Faculty & Staff</strong>
+                <p
+                  style="
+                    font-size: 0.85rem;
+                    color: var(--text-gray);
+                    margin-top: 0.3rem;
+                  "
+                >
+                  Teachers, coaches, and support personnel
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>About Pinnacle</h4>
+          <p>
+            Pinnacle Academy is dedicated to excellence in education, fostering
+            the next generation of leaders.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="school.html">Home</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="organogram.html">Organization</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4>Contact</h4>
+          <p>📞 (555) 123-4567</p>
+          <p>📧 info@pinnacleacademy.edu</p>
+          <p>📍 123 Education Lane, Knowledge City, KC 12345</p>
+        </div>
+        <div class="footer-section">
+          <h4>Follow Us</h4>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">📘</a>
+            <a href="#" aria-label="Twitter">𝕏</a>
+            <a href="#" aria-label="Instagram">📷</a>
+            <a href="#" aria-label="LinkedIn">💼</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Pinnacle Academy. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="school.js"></script>
+  </body>
+</html>
